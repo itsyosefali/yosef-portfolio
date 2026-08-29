@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <rect width="32" height="32" fill="#000"/>
-  <text x="4" y="22" font-family="monospace" font-size="16" fill="#00ffff">&gt;_</text>
+  <rect x="2" y="2" width="28" height="28" stroke="#fff" stroke-width="2"/>
+  <text x="16" y="23" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#fff">Y</text>
 </svg>

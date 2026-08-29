@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 
 const BOOT_LINES = [
-  'CODE_ARTISAN BIOS v2.02  (C) 2020-2026',
-  'CPU: Systems Architect @ 3.20GHz',
-  'Memory Test: 65536K OK',
+  'YOSEFNET BIOS v2.6.08',
   '',
-  'Detecting storage .............. [OK]',
-  'Mounting /dev/erpnext .......... [OK]',
-  'Mounting /dev/laravel .......... [OK]',
-  'Loading CA-OS kernel ........... [OK]',
+  'MEMORY CHECK ............ OK',
+  'NETWORK ADAPTER ......... OK',
+  'PROFILE DATABASE ........ OK',
+  'PROJECT DATABASE ........ OK',
+  'GITHUB CONNECTION ....... OK',
+  'MCP INTERFACE ........... OK',
   '',
-  'CA-OS 1.0 (tty1)',
-  'login: yousef',
-  'Last login: from tripoli.ly on crt0',
+  'INITIALIZING YOSEFNET...',
 ]
 
 export function BootScreen({
@@ -22,43 +20,66 @@ export function BootScreen({
   onDone: () => void
   reduceMotion: boolean
 }) {
-  const [count, setCount] = useState(reduceMotion ? BOOT_LINES.length : 0)
+  const [count, setCount] = useState(reduceMotion ? BOOT_LINES.length : 1)
+  const [progress, setProgress] = useState(reduceMotion ? 100 : 0)
+  const [ready, setReady] = useState(reduceMotion)
   const visible = useMemo(() => BOOT_LINES.slice(0, count), [count])
 
   useEffect(() => {
-    if (reduceMotion) {
-      const timer = window.setTimeout(onDone, 200)
-      return () => window.clearTimeout(timer)
+    const skip = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') onDone()
     }
-
-    if (count >= BOOT_LINES.length) {
-      const timer = window.setTimeout(onDone, 450)
-      return () => window.clearTimeout(timer)
-    }
-
-    const timer = window.setTimeout(() => setCount((value) => value + 1), 140)
-    return () => window.clearTimeout(timer)
-  }, [count, onDone, reduceMotion])
-
-  useEffect(() => {
-    const skip = () => onDone()
     window.addEventListener('keydown', skip)
     return () => window.removeEventListener('keydown', skip)
   }, [onDone])
 
+  useEffect(() => {
+    if (reduceMotion) {
+      const t = window.setTimeout(onDone, 250)
+      return () => window.clearTimeout(t)
+    }
+    if (count < BOOT_LINES.length) {
+      const t = window.setTimeout(() => setCount((v) => v + 1), 90)
+      return () => window.clearTimeout(t)
+    }
+    if (progress < 100) {
+      const t = window.setTimeout(() => setProgress((v) => Math.min(100, v + 10)), 50)
+      return () => window.clearTimeout(t)
+    }
+    if (!ready) {
+      const t = window.setTimeout(() => setReady(true), 200)
+      return () => window.clearTimeout(t)
+    }
+  }, [count, onDone, progress, ready, reduceMotion])
+
+  const bar = '█'.repeat(Math.floor(progress / 5)) + '░'.repeat(20 - Math.floor(progress / 5))
+
   return (
-    <button
-      type="button"
-      className="relative z-10 flex h-full w-full flex-col items-start justify-start overflow-hidden p-5 text-left font-mono text-[15px] leading-6 text-phosphor sm:p-8 sm:text-base"
-      onClick={onDone}
-    >
-      {visible.map((line, index) => (
-        <div key={`${line}-${index}`} className="max-w-full break-words">
-        {line || '\u00A0'}
+    <button type="button" className="nl-boot" onClick={onDone} aria-label="Skip boot sequence">
+      <div className="nl-boot__inner">
+        {visible.map((line, i) => (
+          <div key={`${line}-${i}`}>{line || '\u00A0'}</div>
+        ))}
+        {count >= BOOT_LINES.length ? (
+          <>
+            <div className="nl-boot__bar">
+              {bar} {progress}%
+            </div>
+            {ready ? (
+              <>
+                <div>CONNECTION ESTABLISHED.</div>
+                <div>WELCOME, USER.</div>
+                <div className="nl-boot__prompt">
+                  PRESS ENTER TO CONTINUE<span className="nl-cursor">_</span>
+                </div>
+              </>
+            ) : null}
+          </>
+        ) : (
+          <span className="nl-cursor">█</span>
+        )}
+        <div className="nl-boot__skip">CLICK OR PRESS ENTER TO SKIP</div>
       </div>
-      ))}
-      {count < BOOT_LINES.length ? <span className="cursor-blink">█</span> : null}
-      <span className="mt-auto text-phosphor-dim text-xs">TAP TO SKIP POST</span>
     </button>
   )
 }

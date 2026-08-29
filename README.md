@@ -1,10 +1,12 @@
-# Yousef Al-Mohlib — CA-OS
+# YOSEFNET
 
-CRT terminal portfolio. Boot the machine, then type commands.
+Monochrome NETLINK-style developer portfolio for **Yousef Ali**.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Useful commands inside the shell: `help`, `about`, `projects`, `open cetsu.ly`, `cv`, `contact`, `neofetch`, `reboot`.
+Hash routes: `#/home` `#/projects` `#/projects/PX-001` `#/experience` `#/skills` `#/network` `#/terminal` `#/contact` `#/settings`
+
+Structured data for a future MCP server lives in `src/data/` and is exposed via `portfolioApi` in `src/data/index.ts`.
