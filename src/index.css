@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "Share Tech Mono", "VT323", ui-monospace, monospace;
+  --color-phosphor: #7dff9a;
+  --color-phosphor-dim: #3d8f52;
+  --color-phosphor-hot: #c8ffd4;
+  --color-crt: #020805;
+  --color-bezel: #141414;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+}
+
+body {
+  margin: 0;
+  background: #050505;
+  color: var(--color-phosphor);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-phosphor);
+  color: #021006;
+}
+
+.crt-room {
+  min-height: 100%;
+  min-height: 100dvh;
+  min-height: var(--app-height, 100dvh);
+  background:
+    radial-gradient(ellipse at center, #1a1a1a 0%, #050505 70%),
+    repeating-linear-gradient(90deg, #080808 0 2px, #050505 2px 6px);
+  display: grid;
+  place-items: center;
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+}
+
+.crt-bezel {
+  width: min(1080px, 100%);
+  height: min(760px, calc(var(--app-height, 100dvh) - 2rem));
+  background: linear-gradient(160deg, #2a2a2a 0%, #111 40%, #0a0a0a 100%);
+  border-radius: 36px;
+  padding: 22px 22px 42px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.7),
+    0 30px 80px rgba(0, 0, 0, 0.75);
+  position: relative;
+}
+
+.crt-bezel::after {
+  content: "CODE_ARTISAN  ·  MODEL CA-2020";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: #6a6a6a;
+}
+
+.power-led {
+  position: absolute;
+  bottom: 14px;
+  right: 28px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6cff7a;
+  box-shadow: 0 0 10px #3dff6a;
+}
+
+.crt-screen {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at center, #05180a 0%, #020805 62%, #000 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    inset 0 0 80px rgba(0, 40, 10, 0.55),
+    inset 0 0 140px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(80, 255, 120, 0.08);
+  color: var(--color-phosphor);
+  text-shadow: 0 0 6px rgba(80, 255, 120, 0.55);
+}
+
+.crt-screen::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px
+  );
+}
+
+.crt-screen::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(180deg, rgba(180, 255, 200, 0.05), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.2));
+}
+
+.crt-refresh {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(to bottom, transparent 0%, rgba(125, 255, 154, 0.08) 50%, transparent 100%);
+  height: 18%;
+  animation: refresh 7.5s linear infinite;
+}
+
+.crt-flicker {
+  animation: flicker 3.2s infinite;
+}
+
+@keyframes refresh {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(600%);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.97;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  53% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1.05s step-end infinite;
+}
+
+.term-link {
+  color: var(--color-phosphor-hot);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.term-link:hover {
+  background: var(--color-phosphor);
+  color: #021006;
+  text-shadow: none;
+}
+
+.term-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.term-scroll::-webkit-scrollbar-thumb {
+  background: #2d7a40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-flicker,
+  .crt-refresh,
+  .cursor-blink {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .crt-room {
+    padding: 0.4rem;
+  }
+
+  .crt-bezel {
+    border-radius: 16px;
+    padding: 8px 8px 30px;
+    height: calc(var(--app-height, 100dvh) - 0.8rem);
+    width: 100%;
+  }
+
+  .crt-bezel::after {
+    letter-spacing: 0.12em;
+    font-size: 9px;
+    bottom: 8px;
+  }
+
+  .power-led {
+    right: 12px;
+    bottom: 9px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .crt-screen {
+    border-radius: 10px;
+  }
+}
